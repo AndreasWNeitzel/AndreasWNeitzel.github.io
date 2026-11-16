@@ -240,7 +240,7 @@
     - {label: "The crowding figure on the HAYDNsim page", url: "/software/haydnsim/"}
 
 - id: galpy
-  ledger: ""   # no ledger entry yet (Academy owns the ledger); loop tool-galpy, job 809-seq
+  ledger: tool-2026-galpy
   title: galpy
   credit: "J. Bovy (2015)"
   kicker: "PhD"
@@ -270,7 +270,7 @@
     - {label: "Potential: McMillan 2017, MNRAS 465, 76", url: "https://doi.org/10.1093/mnras/stw2759"}
 
 - id: gaiaxpy
-  ledger: ""   # no ledger entry yet (Academy owns the ledger); loop tool-gaiaxpy, job 810-seq
+  ledger: tool-2026-gaiaxpy
   title: GaiaXPy
   credit: "Gaia DPAC (CU5/DU14)"
   kicker: "PhD"

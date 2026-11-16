@@ -843,10 +843,14 @@ software:
   role: sole-developer
   date: 2026-04
   end_date: present
+  people:
+  - MESA and GYRE model run by R. Costa (IA Porto)
   identifiers:
     url: https://andreaswneitzel.github.io/stellar-explorer/
     repo: https://github.com/AndreasWNeitzel/stellar-explorer-data
   summary: Browser app built on a MESA r24.08.1 and GYRE track of a one-solar-mass star, with an HR diagram, an animated interior, profile panels and an oscillation spectrum.
+  details:
+  - The MESA r24.08.1 evolutionary track and GYRE frequencies it displays were run by R. Costa (IA Porto); the app and its data pipeline are original work.
   tags:
   - javascript
   - canvas
@@ -1188,6 +1192,46 @@ skills:
   - industry-tech
   - quant
 tools:
+- id: tool-2026-galpy
+  title: galpy
+  tagline: 'Python library for Galactic dynamics: potentials, orbits and actions.'
+  kind: third-party
+  role: user
+  date: '2026'
+  people:
+  - J. Bovy (2015)
+  - 'potential: P. J. McMillan (2017)'
+  identifiers:
+    doi: 10.1088/0067-0049/216/2/29
+    repo: https://github.com/jobovy/galpy
+    reference: Bovy 2015, ApJS 216, 29, doi:10.1088/0067-0049/216/2/29; McMillan 2017, MNRAS 465, 76, doi:10.1093/mnras/stw2759
+  summary: Python library for Galactic dynamics, with Milky Way potentials, orbit integration and action-angle coordinates.
+  details:
+  - Used in JANUS to compute orbital energies in the McMillan (2017) Milky Way potential for the catalogue, and in the ArqueoGal data-preparation code for stellar kinematics.
+  weight: 3
+  audiences:
+  - academic
+  - industry-ai
+- id: tool-2026-gaiaxpy
+  title: GaiaXPy
+  tagline: Gaia DPAC Python tool that turns Gaia XP coefficients into calibrated spectra.
+  kind: third-party
+  role: user
+  date: '2026'
+  people:
+  - D. Ruz-Mieres, F. De Angeli et al. (Gaia DPAC)
+  - 'external calibration: P. Montegriffo et al. (2023)'
+  identifiers:
+    doi: 10.5281/zenodo.6558515
+    repo: https://github.com/gaia-dpci/GaiaXPy
+    reference: GaiaXPy, doi:10.5281/zenodo.6558515; Montegriffo et al. 2023, doi:10.1051/0004-6361/202243880; De Angeli et al. 2023, doi:10.1051/0004-6361/202243680
+  summary: Python tool from the Gaia Data Processing and Analysis Consortium that converts the Gaia BP/RP (XP) basis-function coefficients into sampled, calibrated spectra.
+  details:
+  - Used in JANUS to convert Gaia XP coefficients into calibrated spectra; JANUS extracts the exact linear map of this conversion and projects the spectra onto a wavelet basis as the network input.
+  weight: 3
+  audiences:
+  - academic
+  - industry-ai
 - id: tool-2025-trilegal
   title: TRILEGAL
   tagline: Population-synthesis code that simulates the stars along a line of sight in the Milky Way.
@@ -1201,7 +1245,7 @@ tools:
     url: http://stev.oapd.inaf.it/cgi-bin/trilegal
   summary: Galaxy model that synthesises the stellar populations in a field, giving star counts, magnitudes and stellar parameters.
   details:
-  - Used in the HAYDNsim pipeline to synthesise the stellar populations of the target clusters and fields for the HAYDN noise forecasts, as shown on the TASC10/KASC17 poster.
+  - Used in the HAYDNsim pipeline to synthesise the stellar populations of several globular clusters and the other target fields for the HAYDN noise forecasts, as shown on the TASC10/KASC17 poster.
   weight: 3
   audiences:
   - academic
@@ -1254,6 +1298,7 @@ tools:
   summary: Open-source stellar evolution code that computes the structure and evolution of stars of given initial mass and composition.
   details:
   - Worked with MESA evolutionary tracks as the model grid behind PARAM and for the MSc thesis figures (Sect. 2.6 and 5.2); did not run MESA himself.
+  - Stellar Explorer displays a MESA r24.08.1 track of a one-solar-mass star run by R. Costa (IA Porto).
   weight: 3
   audiences:
   - academic
@@ -1272,6 +1317,7 @@ tools:
   summary: Open-source oscillation code that computes the frequencies of stellar pulsation modes, so that asteroseismic constraints can be applied to model grids.
   details:
   - Worked with GYRE mode frequencies in the PARAM grid, from which the global seismic parameters were derived (thesis Sect. 3.4, 5.1, 5.2); did not run GYRE himself.
+  - Stellar Explorer displays GYRE frequencies for that track, also run by R. Costa (IA Porto).
   weight: 3
   audiences:
   - academic
