@@ -1,0 +1,52 @@
+{
+ "fps": 30,
+ "frames_card": 480,
+ "frames_header": 510,
+ "size": [
+  1920,
+  1080
+ ],
+ "phases": {
+  "wide": [
+   0,
+   45
+  ],
+  "aperture": [
+   45,
+   100
+  ],
+  "zoomin": [
+   100,
+   160
+  ],
+  "before": [
+   160,
+   195
+  ],
+  "wipe": [
+   195,
+   235
+  ],
+  "resolved": [
+   235,
+   300
+  ],
+  "cmd": [
+   300,
+   360
+  ],
+  "hold": [
+   360,
+   435
+  ],
+  "back": [
+   435,
+   480
+  ],
+  "slide": [
+   480,
+   510
+  ]
+ },
+ "text": "none in the film"
+}
