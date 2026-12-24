@@ -61,7 +61,7 @@ positions:
   location: Bologna and Padova, Italy
   date: '2025-09-15'
   end_date: '2026-03-31'
-  summary: Six-month secondment hosted by the University of Bologna's Department of Physics and Astronomy (A. Miglio's group) and INAF Osservatorio Astronomico di Padova (D. Bossini), building the HAYDNsim simulation pipeline for the proposed HAYDN mission.
+  summary: Six-month secondment hosted by the University of Bologna's Department of Physics and Astronomy (A. Miglio's group) and INAF Osservatorio Astronomico di Padova (D. Bossini), building the HAYDNsim simulation pipeline for the HAYDN mission concept.
   details:
   - Built the noise-estimation and synthetic-catalogue tools (TRILEGAL, King-profile sampling) for globular and open clusters.
   - Ran the noise simulations on the Deucalion supercomputer and the University of Bologna clusters.
@@ -322,7 +322,7 @@ presentations:
   - academic
 - id: pres-2026-07-tasc10-poster-haydnsim
   title: 'HAYDNsim: Forecasting photometric noise in the crowded fields that defeat current missions'
-  tagline: Forecasting photometric noise in crowded star fields for the proposed HAYDN mission.
+  tagline: Forecasting photometric noise in crowded star fields for the HAYDN mission concept.
   kind: poster
   role: poster
   venue: TASC10/KASC17, 10th TESS and 17th Kepler Asteroseismic Science Consortium Workshop
@@ -381,7 +381,7 @@ presentations:
   - academic
 - id: pres-2026-04-dfa-week-haydn
   title: Simulação fotométrica de enxames estelares densos para o HAYDN
-  tagline: Photometric simulation of dense star clusters for the HAYDN mission (in Portuguese).
+  tagline: Photometric simulation of dense star clusters for the HAYDN mission concept (in Portuguese).
   kind: oral
   role: oral
   venue: DFA Week 2026, Departamento de Física e Astronomia, FCUP
@@ -686,7 +686,7 @@ funding:
   end_date: 2026-09
   identifiers:
     reference: 2025.00007.HPCVLAB.UPORTO
-  summary: 'JANUS development and HAYDNsim runs for the HAYDN proposal: 94,001 core-hours in about 250 jobs.'
+  summary: 'JANUS development and runs for the HAYDN mission concept: 94,001 core-hours in about 250 jobs.'
   tags:
   - hpc
   - deucalion
@@ -869,8 +869,6 @@ software:
   role: sole author and maintainer
   date: 2026-04
   end_date: present
-  identifiers:
-    repo: https://github.com/AndreasWNeitzel/ArqueoGal
   summary: Prepares Gaia DR3 and APOGEE DR19 data, with provenance, for the models of the FCT ArqueoGal project. The stellar-label model (JANUS) and the population classifier (Starfold) are separate repositories.
   details:
   - Applies the Lindegren et al. 2021 parallax zero point, the Riello et al. 2021 G-band correction and the Mészáros et al. 2025 APOGEE DR19 label corrections.
@@ -1251,13 +1249,13 @@ tools:
   - academic
 - id: tool-2025-hne
   title: HAYDN Noise Estimator (HNE)
-  tagline: Instrument noise model for the proposed HAYDN mission, returning per-star noise-to-signal and contamination.
+  tagline: Instrument noise model for the HAYDN mission concept, returning per-star noise-to-signal and contamination.
   kind: third-party
   role: user
   date: 2025-09
   people:
   - R. Samadi (LIRA, Observatoire de Paris)
-  summary: Per-star photometric noise model for the proposed HAYDN mission, including the light of neighbouring stars; reconfigurable to PLATO.
+  summary: Per-star photometric noise model for the HAYDN mission concept, including the light of neighbouring stars; reconfigurable to PLATO.
   details:
   - Ran the HNE on Deucalion with inputs prepared by the HAYDNsim pipeline, for HAYDN target fields and, in its PLATO configuration, for three PLATO Guest Observer proposals.
   weight: 3
