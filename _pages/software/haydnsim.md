@@ -8,7 +8,7 @@ description: HAYDNsim, the simulation pipeline Andreas W. Neitzel wrote to forec
 lede: A simulation pipeline that builds synthetic stellar fields of crowded clusters and forecasts the photometric noise of each star, written to test the proposed HAYDN mission.
 extra_css: [/assets/css/haydn.css]
 ---
-<div class="prose"><p>HAYDNsim is a Python package that builds synthetic stellar fields for the proposed ESA HAYDN mission and turns them into per-star inputs for the HAYDN Noise Estimator. It serves the mission proposal, which is described on <a href="{{ '/guide/haydn/' | relative_url }}">its own page</a>; this page is about the pipeline. The paper is in preparation, so this page keeps to what the poster and the talk below have already shown.</p></div>
+<div class="prose"><p>HAYDNsim is a Python package that builds synthetic stellar fields for the HAYDN mission concept and turns them into per-star inputs for the HAYDN Noise Estimator. It serves the mission proposal, which is described on <a href="{{ '/guide/haydn/' | relative_url }}">its own page</a>; this page is about the pipeline. The paper is in preparation, so this page keeps to what the poster and the talk below have already shown.</p></div>
 
 <figure class="panel blueprint guide-wide" data-build data-credit="own">
   {% include figures/haydn-pipeline.svg %}

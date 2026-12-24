@@ -71,7 +71,7 @@ home:
       line: "Ages and masses for stars in its target list."
     - id: "haydn"
       name: "HAYDN"
-      who: "proposed to ESA"
+      who: "mission concept"
       line: "Noise forecasts for stars in crowded clusters, from HAYDNsim."
     - id: "vlt"
       name: "Very Large Telescope"
@@ -145,7 +145,7 @@ research:
     - id: "haydn"
       kicker: "2025 to 2026 · Bologna and Padova"
       title: "HAYDNsim: noise forecasts for crowded clusters"
-      text: "HAYDN is a proposed ESA mission to study stellar oscillations in dense star clusters. During a six-month secondment in Bologna and Padova I wrote HAYDNsim, which builds a synthetic cluster field, runs it through the mission's noise estimator on Deucalion, and returns the noise and the share of borrowed light for every star. I presented a poster at TASC10/KASC17; the paper is in preparation."
+      text: "HAYDN is a mission concept to study stellar oscillations in dense star clusters. During a six-month secondment in Bologna and Padova I wrote HAYDNsim, which builds a synthetic cluster field, runs it through the mission's noise estimator on Deucalion, and returns the noise and the share of borrowed light for every star. I presented a poster at TASC10/KASC17; the paper is in preparation."
   explainers_lead: "Each of my papers explained for readers outside astronomy, with what was found and what I did."
   janus_fig:
     default: "Seven stages from <i>Gaia</i> spectra to a catalogue. Hover a stage."
