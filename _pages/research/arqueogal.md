@@ -34,7 +34,6 @@ extra_css: [/assets/css/papers.css, /assets/css/schematics.css]
     <section class="card"><div class="card-body">
       <h2 class="zone-title">Code</h2>
       <ul class="list small">
-        <li><a href="https://github.com/AndreasWNeitzel/ArqueoGal">ArqueoGal integration repository</a>, public</li>
         <li><a href="{{ '/research/janus/' | relative_url }}">JANUS</a>, private until the paper is submitted</li>
         <li><a href="https://github.com/AndreasWNeitzel/starfold">Starfold</a>, MIT, with <a href="{{ '/software/starfold-demo/' | relative_url }}">the demo</a></li>
       </ul>

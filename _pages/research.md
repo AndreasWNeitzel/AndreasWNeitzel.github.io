@@ -20,7 +20,6 @@ lines:
     links:
       - {label: "ArqueoGal, in full", url: /research/arqueogal/}
       - {label: "The project record", url: "https://doi.org/10.54499/2024.15303.PEX"}
-      - {label: "The integration repository", url: "https://github.com/AndreasWNeitzel/ArqueoGal"}
   - id: populations
     loop: starfold
     img: /assets/img/heroes/software_starfold.webp
