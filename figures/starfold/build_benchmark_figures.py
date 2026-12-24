@@ -254,7 +254,9 @@ def figure_injection(site: Path) -> None:
         com = [(b["threshold"], b["completeness"]) for b in r["by_threshold"]]
         if len(pur) > 1:
             p.append(draw("sfb-series", "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in pur), t, 0.6, col))
-        p.append(draw("sfb-series-dash", "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in com), t + 0.1, 0.6, col))
+        line = "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in com)
+        # fades in: the drawing animation of draw() sets its own dashes and would leave this line solid
+        p.append(pop(f'<path class="sfb-series-dash" style="stroke:var({col})" d="{line}"/>', t + 0.1))
         for a, b in pur:
             p.append(pop(f'<circle class="sfb-pt" style="fill:var({col})" cx="{f(right.px(a))}" cy="{f(right.py(b))}" r="4.6"/>', t + 0.2))
         for a, b in com:
