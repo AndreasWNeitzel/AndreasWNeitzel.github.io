@@ -172,7 +172,7 @@ REFERENCES = {
     "gaia_dr3_astrometry": "Lindegren et al. (2021), A&A 649, A2, doi:10.1051/0004-6361/202039709",
     "gaia_dr3_radial_velocities": "Katz et al. (2023), A&A 674, A5, doi:10.1051/0004-6361/202244220",
     "gaia_credit": "This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.",
-    "gaia_licence": "ESA/Gaia/DPAC, CC BY-SA 3.0 IGO, https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "gaia_licence": "ESA/Gaia/DPAC, CC BY-NC 3.0 IGO, https://creativecommons.org/licenses/by-nc/3.0/igo/",
     "simbad": "Wenger et al. (2000), A&AS 143, 9, doi:10.1051/aas:2000332 (SIMBAD, CDS Strasbourg), used to resolve common names to Gaia DR3 source_ids",
     "potential": "Bovy (2015), ApJS 216, 29, doi:10.1088/0067-0049/216/2/29, arXiv:1412.3451",
     "miyamoto_nagai": "Miyamoto and Nagai (1975), PASJ 27, 533",
@@ -403,7 +403,7 @@ def main() -> int:
         "potential": POTENTIAL,
         "solar": SOLAR,
         "stars": stars,
-        "credit": "Gaia data: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO",
+        "credit": "Gaia data: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO",
     }
     meta = {
         "description": "Provenance of orbits.json for the Orbits playground.",

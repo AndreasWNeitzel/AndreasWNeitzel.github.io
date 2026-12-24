@@ -596,7 +596,7 @@ def main() -> int:
             "Optuna: Akiba et al. 2019, arXiv:1907.10902",
         ],
         "licence": (
-            "Starfold and its outputs: MIT. Gaia data: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; the files "
+            "Starfold and its outputs: MIT. Gaia data: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO; the files "
             "derived from them are shared under the same licence. APOGEE data: public SDSS data, "
             "credited as above."
         ),

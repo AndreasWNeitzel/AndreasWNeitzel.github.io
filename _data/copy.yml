@@ -31,7 +31,7 @@ home:
       glass: "I use machine learning on <i>Gaia</i> spectra and stellar oscillations to find the ages, chemistry and populations of Milky Way stars, and so how the Galaxy was assembled."
       alts:
         - "A Kepler power spectrum of a red giant drawn as filaments of light"
-        - "Andreas under the mirror cell of a VLT Unit Telescope"
+        - "The mirror cell of a VLT Unit Telescope"
         - "The all-sky map of Gaia red giants"
     - key: "software"
       title: "Software"
@@ -238,7 +238,7 @@ talks:
     - "DFA Week 2026, Porto: the talk on simulating dense clusters for HAYDN."
 
 publications:
-  description: "Refereed papers by Andreas W. Neitzel with DOI and arXiv links, his contribution to each, and plain-language explainers."
+  description: "Published papers by Andreas W. Neitzel with DOI and arXiv links, his contribution to each, and plain-language explainers."
   lede: "Four published papers in Astronomy and Astrophysics, one as first author, with my contribution to each stated, plus my MSc dissertation."
   explainers_lead: "What each paper found and what I did, written for readers outside astronomy."
 
@@ -313,11 +313,11 @@ visualisations:
       alt: "The Starfold dashboard: run summary, the map of the stars in two groups, the chemistry and orbit planes, the refits and one star's record"
     - id: "plato"
       title: "PLATO"
-      line: "Built to ESA's published figures: 26 cameras in four groups of six and two fast, on a bench about 9 m across."
+      line: "Built to ESA's published figures: 26 cameras in four groups of six and two fast."
       alt: "Schematic render of the PLATO spacecraft: its 26 cameras in groups on a bench above a gold-wrapped service module, with a sunshield."
     - id: "seismo"
       title: "A red giant's oscillations"
-      line: "The Kepler power spectrum of KIC 6144777 from twelve quarters of data, drawn as filaments with its shape unchanged."
+      line: "The Kepler power spectrum of KIC 6144777 from twelve quarters of data, smoothed, with the heights compressed, and drawn as filaments."
       alt: "A Kepler power spectrum of a red giant drawn as filaments of light"
     - id: "janus"
       title: "JANUS"

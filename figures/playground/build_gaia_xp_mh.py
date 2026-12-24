@@ -558,7 +558,7 @@ def main() -> int:
             ),
         },
         "licence": (
-            "Gaia data: CC BY-SA 3.0 IGO, ESA/Gaia/DPAC. This file and the binary "
+            "Gaia data: CC BY-NC 3.0 IGO, ESA/Gaia/DPAC. This file and the binary "
             "derived from them are shared under the same licence."
         ),
         "credits": [

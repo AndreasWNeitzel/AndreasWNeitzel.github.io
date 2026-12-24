@@ -1,7 +1,7 @@
 ---
 title: "EPRV asteroseismology of the K dwarfs GJ 570 A and GJ 783 A with ESPRESSO"
 headline: "Two nearby stars smaller and cooler than the Sun oscillate more weakly than the rule for Sun-like stars predicts, and 3D simulations do not reproduce this."
-citation: "Campante, T. L., Zhou, Y., Li, Y., et al. 2026, EPRV asteroseismology of the K dwarfs GJ 570 A and GJ 783 A with ESPRESSO. Empirical mode-amplitude scaling in tension with 3D convection simulations, A&A, published online 22 October 2026, doi:10.1051/0004-6361/202660350"
+citation: "Campante, T. L., Zhou, Y., Li, Y., et al. 2026, EPRV asteroseismology of the K dwarfs GJ 570 A and GJ 783 A with ESPRESSO. Empirical mode-amplitude scaling in tension with 3D convection simulations, A&A, 715, A286"
 doi: "10.1051/0004-6361/202660350"
 arxiv: "2610.20985"
 year: 2026
