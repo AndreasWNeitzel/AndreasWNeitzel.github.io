@@ -294,7 +294,7 @@ def pipeline() -> str:
     straight from the threshold to the noise estimator."""
     W, H = 1140, 636
     p: list[str] = []
-    p.append(text(20, 30, "HAYDN, AS PROPOSED", "hy-head", 0.0))
+    p.append(text(20, 30, "HAYDN CONCEPT", "hy-head", 0.0))
     facts = [("aperture", "1.2 m"), ("field of view", "1 degree"), ("plate scale", "0.5 arcsec per pixel"),
              ("targets", "to G = 17"), ("target fields", "26")]
     x = 190

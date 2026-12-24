@@ -156,7 +156,7 @@ groups:
         licence: "Mark of NASA"
         link: "https://asd.gsfc.nasa.gov/archive/tess/images/tess-logos/tess-logo-transparent-bkgrd-hi-res.png"
       - what: "HAYDN logo"
-        credit: "HAYDN proposal consortium"
+        credit: "HAYDN consortium"
         licence: "Mark of the consortium"
         link: ""
   - id: sources

@@ -4,11 +4,11 @@ permalink: /software/haydnsim/
 title: HAYDNsim
 nav_section: Software
 crumb: {label: Software, url: /software/}
-description: HAYDNsim, the simulation pipeline Andreas W. Neitzel wrote to forecast per-star photometric noise in crowded clusters for the proposed HAYDN mission.
-lede: A simulation pipeline that builds synthetic stellar fields of crowded clusters and forecasts the photometric noise of each star, written to test the proposed HAYDN mission.
+description: HAYDNsim, the simulation pipeline Andreas W. Neitzel wrote to forecast per-star photometric noise in crowded clusters for the HAYDN mission concept.
+lede: A simulation pipeline that builds synthetic stellar fields of crowded clusters and forecasts the photometric noise of each star, written to test the HAYDN mission concept.
 extra_css: [/assets/css/haydn.css]
 ---
-<div class="prose"><p>HAYDNsim is a Python package that builds synthetic stellar fields for the HAYDN mission concept and turns them into per-star inputs for the HAYDN Noise Estimator. It serves the mission proposal, which is described on <a href="{{ '/guide/haydn/' | relative_url }}">its own page</a>; this page is about the pipeline. The paper is in preparation, so this page keeps to what the poster and the talk below have already shown.</p></div>
+<div class="prose"><p>HAYDNsim is a Python package that builds synthetic stellar fields for the HAYDN mission concept and turns them into per-star inputs for the HAYDN Noise Estimator. The concept is described on <a href="{{ '/guide/haydn/' | relative_url }}">its own page</a>; this page is about the pipeline. The paper is in preparation, so this page keeps to what the poster and the talk below have already shown.</p></div>
 
 <figure class="panel blueprint guide-wide" data-build data-credit="own">
   {% include figures/haydn-pipeline.svg %}
@@ -41,6 +41,6 @@ extra_css: [/assets/css/haydn.css]
   <ul class="list prose">
     <li>Poster, TASC10/KASC17, Aarhus, July 2026: <a href="https://doi.org/10.5281/zenodo.23263454">doi:10.5281/zenodo.23263454</a>.</li>
     <li>Talk, DFA Week 2026, Porto, April 2026: photometric simulations of dense star clusters for HAYDN.</li>
-    <li>The mission itself: <a href="{{ '/guide/haydn/' | relative_url }}">What is HAYDN?</a></li>
+    <li>The mission concept: <a href="{{ '/guide/haydn/' | relative_url }}">What is HAYDN?</a></li>
   </ul>
 </section>

@@ -64,7 +64,7 @@ missions:
     url: /guide/ariel/
   - id: haydn
     logo: /assets/img/logos/missions/haydn-112.webp
-    logo_alt: HAYDN mission logo
+    logo_alt: HAYDN logo
     url: /guide/haydn/
   - id: vlt
     icon: i-telescope
@@ -76,7 +76,7 @@ missions:
     icon: i-cpu
     url: /guide/supercomputers/
 
-missions_credit: "Logos: ESA (Gaia, PLATO, Ariel), NASA (Kepler, TESS), HAYDN proposal consortium."
+missions_credit: "Logos: ESA (Gaia, PLATO, Ariel), NASA (Kepler, TESS), HAYDN consortium."
 
 # Photographs for the About page strip (assets/img/heroes), captions in copy.yml.
 strip:

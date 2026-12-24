@@ -193,7 +193,7 @@ software:
       text: "Python package that finds groups in a table of measurements without labels and reports how often each group recurs across 32 refits. It returns 17 named warnings for claims the evidence does not support."
     - id: "haydnsim"
       kicker: "2025 to 2026 · paper in preparation"
-      text: "Pipeline that builds synthetic fields of dense star clusters and forecasts the noise in each star's brightness measurement for the proposed HAYDN mission. I wrote it during my secondment at the University of Bologna and INAF Padova."
+      text: "Pipeline that builds synthetic fields of dense star clusters and forecasts the noise in each star's brightness measurement for the HAYDN mission concept. I wrote it during my secondment at the University of Bologna and INAF Padova."
   playgrounds_lead: "Methods from my coursework and research, rebuilt to run in the browser on real data."
   playgrounds:
     - id: "nn"
@@ -218,7 +218,7 @@ software:
       text: "Follow a star of one solar mass from birth to white dwarf, from a MESA and GYRE model."
     - id: "haydnsim"
       title: "HAYDNsim"
-      text: "Synthetic crowded clusters and per-star noise forecasts for the proposed HAYDN mission."
+      text: "Synthetic crowded clusters and per-star noise forecasts for the HAYDN mission concept."
     - id: "tellurion"
       title: "Tellurion"
       text: "My separate website of interactive physics and astronomy simulations, written as a teaching resource."
@@ -258,7 +258,7 @@ plates:
   software: "I write research software for stellar astrophysics and browser apps that run on real data."
   publications: "Four published papers in <i>Astronomy and Astrophysics</i>, with my contribution to each stated."
   talks: "Talks and posters since 2022, with slides and posters on Zenodo where deposited."
-  missions: "I work with data from <i>Gaia</i>, <i>Kepler</i> and TESS, and I contribute to PLATO, <i>Ariel</i> and HAYDN."
+  missions: "I work with data from <i>Gaia</i>, <i>Kepler</i> and TESS, and I contribute to PLATO, <i>Ariel</i> and the HAYDN mission concept."
   guide: "The science, institutions and machines behind my work, one minute each, with sources."
 
 credits:

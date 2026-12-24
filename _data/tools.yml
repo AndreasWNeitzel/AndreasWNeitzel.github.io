@@ -193,7 +193,7 @@
   loop: tool-trilegal
   credit: "L. Girardi et al. (2005)"
   kicker: "HAYDNsim, 2025 to 2026"
-  card: "A model of the Galaxy that predicts the stars seen in a given field. I used it to generate synthetic populations of globular clusters for noise forecasts of the proposed HAYDN mission."
+  card: "A model of the Galaxy that predicts the stars seen in a given field. I used it to generate synthetic populations of globular clusters for noise forecasts of the HAYDN mission concept."
   line: "TRILEGAL is a population synthesis code that simulates the stars seen in any field of view of the Milky Way."
   alt: "The Galaxy assembles one component at a time as glowing density shapes: halo, thick disc, thin disc and bulge. A line of sight leaves the Sun and stars appear along it, then each star flies to its place on a Hertzsprung-Russell diagram."
   description: "TRILEGAL, a Milky Way star-count simulation code by L. Girardi, M. A. T. Groenewegen, E. Hatziminaoglou and L. da Costa, and how Andreas W. Neitzel used it in his PhD."
@@ -201,7 +201,7 @@
     - "TRILEGAL (TRIdimensional modeL of thE GALaxy) describes the Galaxy as components, each with a density law, a star-formation history and an age-metallicity relation: thin disc, thick disc, halo and bulge, plus an optional extra object such as a cluster or a dwarf galaxy. For a field, it integrates each component along the line of sight, draws stars from isochrones with an initial mass function, and applies extinction."
     - "It returns a catalogue with each star's age, metallicity, mass, luminosity, temperature, surface gravity, distance, extinction and apparent magnitudes. The code is by L. Girardi, M. A. T. Groenewegen, E. Hatziminaoglou and L. da Costa (2005). The web form is hosted by INAF, Osservatorio Astronomico di Padova."
   use:
-    - "I used TRILEGAL to generate synthetic stellar populations of multiple globular clusters as part of the HAYDNsim pipeline, for the noise forecasts of the proposed HAYDN space mission, as shown on my TASC10/KASC17 poster (2026)."
+    - "I used TRILEGAL to generate synthetic stellar populations of multiple globular clusters as part of the HAYDNsim pipeline, for the noise forecasts of the HAYDN mission concept, as shown on my TASC10/KASC17 poster (2026)."
   loop_note:
     - "The animation illustrates TRILEGAL's method after Girardi et al. (2005). No TRILEGAL run produced it. Each star's temperature, gravity and luminosity are points of a public grid of stellar isochrones computed with MESA, and their Gaia magnitudes come from the Casagrande and VandenBerg tables."
     - "The density shapes of the components (laws and scales after Girardi et al. 2005, stretched to read), the distances, masses, extinction, the number of stars per component, the field (arbitrary, unrelated to any HAYDN target), the colours and the camera are drawn."
@@ -220,12 +220,12 @@
   loop: tool-hne
   credit: "R. Samadi (LIRA, Observatoire de Paris)"
   kicker: "HAYDNsim, 2025 to 2026"
-  card: "A per-star photometric noise model for the proposed HAYDN mission. I ran it on a supercomputer for HAYDN target fields and, reconfigured, for three PLATO Guest Observer proposals."
+  card: "A per-star photometric noise model for the HAYDN mission concept. I ran it on a supercomputer for HAYDN target fields and, reconfigured, for three PLATO Guest Observer proposals."
   line: "The HAYDN Noise Estimator is a photometric noise model that returns, for each star, its noise-to-signal ratio and the contamination by neighbouring stars."
   alt: "The globular cluster M13 lies far along the telescope's line of sight. The light of the stars in one small field runs as rays through the optics onto a detector plate whose pixels glow with the light they collect. One target star's mask, a cross of its 13 brightest pixels, outlines itself in blue. In a close-up of the pixels around it the target's light blooms white and two neighbours' light blooms gold and spills into the mask. A bar fills with the mask's light as two streams, white for the target and gold for the neighbours, and a light curve forms whose scatter grows with the gold share. The same follows for a star far out in the cluster's halo, with no neighbour light in its mask, a white bar and a clean light curve."
-  description: "The HAYDN Noise Estimator, a photometric noise model for the proposed HAYDN mission by R. Samadi (LIRA, Observatoire de Paris), and how Andreas W. Neitzel used it in his PhD."
+  description: "The HAYDN Noise Estimator, a photometric noise model for the HAYDN mission concept by R. Samadi (LIRA, Observatoire de Paris), and how Andreas W. Neitzel used it in his PhD."
   about:
-    - "The HAYDN Noise Estimator (HNE) is a per-star photometric noise model for the proposed HAYDN space mission. For each star it returns the noise-to-signal ratio and the contamination by the light of neighbouring stars. It can be reconfigured for PLATO."
+    - "The HAYDN Noise Estimator (HNE) is a per-star photometric noise model for the HAYDN mission concept. For each star it returns the noise-to-signal ratio and the contamination by the light of neighbouring stars. It can be reconfigured for PLATO."
     - "The light of each star spreads over the detector pixels through the point spread function. The star's photometric mask is the set of pixels that collect most of its own light. Light from neighbouring stars that falls in the same mask adds to the light measured and to the noise. The share of the mask's light that is not the target's is what the model returns, star by star, alongside the noise."
     - "The HAYDN Noise Estimator was developed by R. Samadi (LIRA, Observatoire de Paris). No paper describes it and it has no public page."
   use:
