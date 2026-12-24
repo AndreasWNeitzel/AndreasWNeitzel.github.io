@@ -143,9 +143,9 @@ research:
       title: "Six nights at Paranal"
       text: "As visiting astronomer I carried out the ESPRESSO observations of GJ 570 A, a nearby star somewhat cooler than the Sun. Over five usable nights, from six allocated, we took 2,369 spectra, of which 2,250 gave usable velocity measurements, and the star's oscillations emerged from them. The paper is now published in Astronomy and Astrophysics."
     - id: "haydn"
-      kicker: "2025 to 2026 · INAF-OAS Bologna"
+      kicker: "2025 to 2026 · Bologna and Padova"
       title: "HAYDNsim: noise forecasts for crowded clusters"
-      text: "HAYDN is a proposed ESA mission to study stellar oscillations in dense star clusters. During a six-month secondment in Bologna I wrote HAYDNsim, which builds a synthetic cluster field, runs it through the mission's noise estimator on Deucalion, and returns the noise and the share of borrowed light for every star. I presented a poster at TASC10/KASC17; the paper is in preparation."
+      text: "HAYDN is a proposed ESA mission to study stellar oscillations in dense star clusters. During a six-month secondment in Bologna and Padova I wrote HAYDNsim, which builds a synthetic cluster field, runs it through the mission's noise estimator on Deucalion, and returns the noise and the share of borrowed light for every star. I presented a poster at TASC10/KASC17; the paper is in preparation."
   explainers_lead: "Each of my papers explained for readers outside astronomy, with what was found and what I did."
   janus_fig:
     default: "Seven stages from <i>Gaia</i> spectra to a catalogue. Hover a stage."
@@ -193,7 +193,7 @@ software:
       text: "Python package that finds groups in a table of measurements without labels and reports how often each group recurs across 32 refits. It returns 17 named warnings for claims the evidence does not support."
     - id: "haydnsim"
       kicker: "2025 to 2026 · paper in preparation"
-      text: "Pipeline that builds synthetic fields of dense star clusters and forecasts the noise in each star's brightness measurement for the proposed HAYDN mission. I wrote it during my secondment at INAF-OAS Bologna."
+      text: "Pipeline that builds synthetic fields of dense star clusters and forecasts the noise in each star's brightness measurement for the proposed HAYDN mission. I wrote it during my secondment at the University of Bologna and INAF Padova."
   playgrounds_lead: "Methods from my coursework and research, rebuilt to run in the browser on real data."
   playgrounds:
     - id: "nn"

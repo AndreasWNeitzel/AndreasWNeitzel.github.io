@@ -55,13 +55,13 @@ education:
   field: Physics
 positions:
 - id: pos-2025-visiting-inaf-bologna
-  title: Visiting PhD Student, INAF Osservatorio di Astrofisica e Scienza dello Spazio
+  title: Visiting PhD Student, University of Bologna (DIFA) and INAF Osservatorio Astronomico di Padova
   kind: visiting
-  institution: INAF-OAS Bologna
-  location: Bologna, Italy
-  date: 2025-09
-  end_date: 2026-03
-  summary: Six-month secondment in A. Miglio's group building the HAYDNsim simulation pipeline for the proposed HAYDN mission, with regular visits to INAF Osservatorio Astronomico di Padova.
+  institution: DIFA "Augusto Righi", University of Bologna; INAF-OAPd
+  location: Bologna and Padova, Italy
+  date: '2025-09-15'
+  end_date: '2026-03-31'
+  summary: Six-month secondment hosted by the University of Bologna's Department of Physics and Astronomy (A. Miglio's group) and INAF Osservatorio Astronomico di Padova (D. Bossini), building the HAYDNsim simulation pipeline for the proposed HAYDN mission.
   details:
   - Built the noise-estimation and synthetic-catalogue tools (TRILEGAL, King-profile sampling) for globular and open clusters.
   - Ran the noise simulations on the Deucalion supercomputer and the University of Bologna clusters.
@@ -110,7 +110,7 @@ publications:
   tagline: Oscillations measured in two nearby K dwarfs, at amplitudes that disagree with 3D convection models.
   kind: article
   role: co-author
-  venue: Astronomy and Astrophysics (published online, volume pending)
+  venue: Astronomy and Astrophysics, 715, A286
   date: '2026-10-22'
   people:
   - T. L. Campante
@@ -514,14 +514,45 @@ presentations:
   audiences:
   - academic
 funding:
+- id: fund-2026-10-cpca-a2-marenostrum
+  title: 'FCT Advanced Computing Project 2026.08362.CPCA.A2: JANUS on MareNostrum 5, Gaia DR4'
+  tagline: FCT allocation to run JANUS on Gaia DR4 spectra on MareNostrum 5, a EuroHPC supercomputer.
+  kind: computing
+  role: principal investigator
+  venue: MareNostrum 5 (Barcelona Supercomputing Center)
+  date: '2026-11-23'
+  end_date: '2027-11-22'
+  people:
+  - T. L. Campante (co-responsible investigator)
+  identifiers:
+    reference: 2026.08362.CPCA.A2
+  summary: 'Allocation to run JANUS on the Gaia DR4 XP spectra of about 1.8 billion stars: 1,002,400 core-hours, 1,000 H100 GPU-hours and 25 TB for 12 months.'
+  details:
+  - Approved under call FCT/CPCA/2025/01.
+  tags:
+  - hpc
+  - marenostrum
+  - gaia-dr4
+  - fct
+  weight: 4
+  audiences:
+  - academic
+  - industry-ai
+  - industry-tech
+  funder: FCT I.P.
+  pi: Andreas W. Neitzel (responsible investigator); Tiago L. Campante (co-responsible investigator)
+  numbers:
+    core_hours: 1002400
+    gpu_hours: 1000
+    months: 12
 - id: fund-2026-10-cpca-a1-deucalion
   title: 'FCT Advanced Computing Project 2026.08382.CPCA.A1: JANUS on Deucalion, Gaia DR3'
   tagline: FCT allocation to run JANUS on 220 million Gaia DR3 spectra on Deucalion, a EuroHPC supercomputer.
   kind: computing
   role: principal investigator
   venue: Deucalion (Minho Advanced Computing Centre)
-  date: '2026-11-11'
-  end_date: '2027-11-10'
+  date: '2026-11-16'
+  end_date: '2027-11-15'
   people:
   - T. L. Campante (co-responsible investigator)
   identifiers:
@@ -547,37 +578,6 @@ funding:
     stars_millions: 220
     months: 12
     core_hours_granted: 99840
-- id: fund-2026-10-cpca-a2-marenostrum
-  title: 'FCT Advanced Computing Project 2026.08362.CPCA.A2: JANUS on MareNostrum 5, Gaia DR4'
-  tagline: FCT allocation to run JANUS on Gaia DR4 spectra on MareNostrum 5, a EuroHPC supercomputer.
-  kind: computing
-  role: principal investigator
-  venue: MareNostrum 5 (Barcelona Supercomputing Center)
-  date: '2026-11-11'
-  end_date: '2027-11-10'
-  people:
-  - T. L. Campante (co-responsible investigator)
-  identifiers:
-    reference: 2026.08362.CPCA.A2
-  summary: 'Allocation to run JANUS on the Gaia DR4 XP spectra of about 1.8 billion stars: 1,002,400 core-hours, 1,000 H100 GPU-hours and 25 TB for 12 months.'
-  details:
-  - Approved under call FCT/CPCA/2025/01.
-  tags:
-  - hpc
-  - marenostrum
-  - gaia-dr4
-  - fct
-  weight: 4
-  audiences:
-  - academic
-  - industry-ai
-  - industry-tech
-  funder: FCT I.P.
-  pi: Andreas W. Neitzel (responsible investigator); Tiago L. Campante (co-responsible investigator)
-  numbers:
-    core_hours: 1002400
-    gpu_hours: 1000
-    months: 12
 - id: fund-2026-09-arqueogal-bi-d-fellowship
   title: PhD research fellowship under the FCT project ArqueoGal
   tagline: Twelve-month PhD research fellowship paid by the ArqueoGal project.

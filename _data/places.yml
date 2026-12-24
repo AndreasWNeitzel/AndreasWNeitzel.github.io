@@ -86,7 +86,7 @@ places:
     lon: 2.8848
     blurb: IMAS11 at the Lluc sanctuary, Mallorca.
   - id: bologna
-    line: Six-month secondment at INAF-OAS, 2025 to 2026.
+    line: Six-month secondment at the University of Bologna, 2025 to 2026.
     photo: /assets/img/places/bologna.webp
     photo_alt: The old town of Bologna with the Two Towers, seen from above.
     photo_credit: Volodymyr Vlasenko, Wikimedia Commons, CC BY-SA 3.0
@@ -96,20 +96,20 @@ places:
     location: Bologna, Italy
     lat: 44.5240
     lon: 11.3386
-    blurb: Six-month secondment at INAF-OAS, in A. Miglio's group.
+    blurb: Six-month secondment at the University of Bologna, in A. Miglio's group.
   - id: padova
-    line: INAF Padova, visited from Bologna, 2025 to 2026.
+    line: INAF Padova, co-host of the secondment, 2025 to 2026.
     name: Padova
     country: Italy
     location: Padova, Italy
     lat: 45.4023
     lon: 11.8687
-    blurb: INAF Osservatorio Astronomico di Padova, visited from Bologna during the secondment.
+    blurb: INAF Osservatorio Astronomico di Padova, co-host of the secondment, with D. Bossini.
     photo: /assets/img/guide/inaf.webp
     photo_alt: La Specola, the old observatory tower of Padova, reflected in the river.
     photo_credit: Memi26, Wikimedia Commons, CC BY-SA 4.0
     extra:
-      - {tag: position, label: visits, title: "Regular visits to INAF Osservatorio Astronomico di Padova", when: "2025 to 2026", ledger: pos-2025-visiting-inaf-bologna}
+      - {tag: position, label: secondment, title: "Secondment at INAF Osservatorio Astronomico di Padova", when: "2025 to 2026", ledger: pos-2025-visiting-inaf-bologna}
   - id: aarhus
     line: TASC10/KASC17 talk and poster, 2026.
     photo: /assets/img/places/aarhus.webp

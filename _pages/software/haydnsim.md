@@ -22,7 +22,7 @@ extra_css: [/assets/css/haydn.css]
   <div class="section-head"><h2 id="what">What it does</h2></div>
   <div class="prose">
     <p>The pipeline takes a cluster from archive data to a noise forecast for every star in its field, as the schematic above shows stage by stage. In a cluster core the stars overlap, so a large share of the light in any one photometric mask belongs to the neighbours rather than to the target, and that share is what decides whether the mission can measure oscillations there.</p>
-    <p>I am the sole developer of HAYDNsim. I wrote it during a secondment in A. Miglio's group at INAF-OAS Bologna, between September 2025 and March 2026, and the noise runs were made on Deucalion and on the University of Bologna clusters. The repository is private.</p>
+    <p>I am the sole developer of HAYDNsim. I wrote it during a secondment in A. Miglio's group at the University of Bologna and at INAF Padova, between September 2025 and March 2026, and the noise runs were made on Deucalion and on the University of Bologna clusters. The repository is private.</p>
   </div>
 </section>
 
