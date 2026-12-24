@@ -106,8 +106,9 @@ def f(v: float) -> str:
     return f"{v:.1f}"
 
 
-def draw(cls: str, d: str, t: float, dur: float = 0.4) -> str:
-    return f'<path class="{cls} b-draw" style="--d:{t:.2f}s;--dur:{dur:.2f}s" pathLength="1" d="{d}"/>'
+def draw(cls: str, d: str, t: float, dur: float = 0.4, stroke: str = "") -> str:
+    colour = f"stroke:var({stroke});" if stroke else ""
+    return f'<path class="{cls} b-draw" style="{colour}--d:{t:.2f}s;--dur:{dur:.2f}s" pathLength="1" d="{d}"/>'
 
 
 def pop(inner: str, t: float) -> str:
@@ -252,8 +253,8 @@ def figure_injection(site: Path) -> None:
         pur = [(b["threshold"], b["purity"]) for b in r["by_threshold"] if b["purity"] is not None]
         com = [(b["threshold"], b["completeness"]) for b in r["by_threshold"]]
         if len(pur) > 1:
-            p.append(draw("sfb-series", "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in pur), t, 0.6).replace('class="sfb-series', f'style="stroke:var({col})" class="sfb-series'))
-        p.append(draw("sfb-series-dash", "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in com), t + 0.1, 0.6).replace('class="sfb-series-dash', f'style="stroke:var({col})" class="sfb-series-dash'))
+            p.append(draw("sfb-series", "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in pur), t, 0.6, col))
+        p.append(draw("sfb-series-dash", "M" + " L".join(f"{f(right.px(a))} {f(right.py(b))}" for a, b in com), t + 0.1, 0.6, col))
         for a, b in pur:
             p.append(pop(f'<circle class="sfb-pt" style="fill:var({col})" cx="{f(right.px(a))}" cy="{f(right.py(b))}" r="4.6"/>', t + 0.2))
         for a, b in com:
