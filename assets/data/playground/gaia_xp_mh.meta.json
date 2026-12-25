@@ -76,7 +76,7 @@
     ],
     "spectra": "GaiaXPy 2.1.5 calibrate() on all 55 BP and 55 RP coefficients, 336 to 1020 nm in 2 nm steps, flux in W m^-2 nm^-1, four significant figures"
   },
-  "licence": "Gaia data: CC BY-SA 3.0 IGO, ESA/Gaia/DPAC. This file and the binary derived from them are shared under the same licence.",
+  "licence": "Gaia data: CC BY-NC 3.0 IGO, ESA/Gaia/DPAC. This file and the binary derived from them are shared under the same licence.",
   "credits": [
     "Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1 (Gaia DR3)",
     "De Angeli et al. 2023, A&A 674, A2 (XP spectra processing)",

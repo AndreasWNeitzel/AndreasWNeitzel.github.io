@@ -150,7 +150,7 @@
     "HDBSCAN: Campello, Moulavi and Sander 2013, doi:10.1007/978-3-642-37456-2_14",
     "Optuna: Akiba et al. 2019, arXiv:1907.10902"
   ],
-  "licence": "Starfold and its outputs: MIT. Gaia data: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; the files derived from them are shared under the same licence. APOGEE data: public SDSS data, credited as above.",
+  "licence": "Starfold and its outputs: MIT. Gaia data: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO; the files derived from them are shared under the same licence. APOGEE data: public SDSS data, credited as above.",
   "files": {
     "apogee_run.bin": "f72ff1bff3532705a85a83f1ba07b341d29d5f524bfd834bc91f4b1333dd74ff",
     "apogee_run.json": "295915973229c28245bc39b07ec5e821ebe28cb2cb0b47bd8d91652f636ffea4"

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>HAYDN Noise Estimator | Andreas W. Neitzel</title>
-<meta name="description" content="The HAYDN Noise Estimator, a photometric noise model for the proposed HAYDN mission by R. Samadi (LIRA, Observatoire de Paris), and how Andreas W. Neitzel used it in his PhD.">
+<meta name="description" content="The HAYDN Noise Estimator, a photometric noise model for the HAYDN mission concept by R. Samadi (LIRA, Observatoire de Paris), and how Andreas W. Neitzel used it in his PhD.">
 <link rel="canonical" href="https://andreaswneitzel.github.io/software/tools/hne/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css"><meta property="og:type" content="article">
 <meta property="og:title" content="HAYDN Noise Estimator">
-<meta property="og:description" content="The HAYDN Noise Estimator, a photometric noise model for the proposed HAYDN mission by R. Samadi (LIRA, Observatoire de Paris), and how Andreas W. Neitzel used it in his PhD.">
+<meta property="og:description" content="The HAYDN Noise Estimator, a photometric noise model for the HAYDN mission concept by R. Samadi (LIRA, Observatoire de Paris), and how Andreas W. Neitzel used it in his PhD.">
 <meta property="og:url" content="https://andreaswneitzel.github.io/software/tools/hne/">
 <meta property="og:site_name" content="Andreas W. Neitzel">
 <meta property="og:image" content="https://andreaswneitzel.github.io/assets/img/og-talk.jpg">
@@ -105,7 +105,7 @@
     <article class="stack-m k-up">
       <p class="tool-by">By R.&nbsp;Samadi (LIRA, Observatoire de Paris)</p>
       <div class="prose article">
-        <h2>What it does</h2><p>The HAYDN Noise Estimator (HNE) is a per-star photometric noise model for the proposed HAYDN space mission. For each star it returns the noise-to-signal ratio and the contamination by the light of neighbouring stars. It can be reconfigured for PLATO.</p><p>The light of each star spreads over the detector pixels through the point spread function. The star's photometric mask is the set of pixels that collect most of its own light. Light from neighbouring stars that falls in the same mask adds to the light measured and to the noise. The share of the mask's light that is not the target's is what the model returns, star by star, alongside the noise.</p><p>The HAYDN Noise Estimator was developed by R. Samadi (LIRA, Observatoire de Paris). No paper describes it and it has no public page.</p>
+        <h2>What it does</h2><p>The HAYDN Noise Estimator (HNE) is a per-star photometric noise model for the HAYDN mission concept. For each star it returns the noise-to-signal ratio and the contamination by the light of neighbouring stars. It can be reconfigured for PLATO.</p><p>The light of each star spreads over the detector pixels through the point spread function. The star's photometric mask is the set of pixels that collect most of its own light. Light from neighbouring stars that falls in the same mask adds to the light measured and to the noise. The share of the mask's light that is not the target's is what the model returns, star by star, alongside the noise.</p><p>The HAYDN Noise Estimator was developed by R. Samadi (LIRA, Observatoire de Paris). No paper describes it and it has no public page.</p>
         <h2>How I used it</h2><p>I ran the HNE on Deucalion, a supercomputer, with inputs prepared by the HAYDNsim pipeline, for HAYDN target fields and, in its PLATO configuration, for three PLATO Guest Observer proposals.</p>
         <h2>The animation</h2><p>The positions and brightnesses of the stars are <i>Gaia</i> measurements of real members of the globular cluster M13. The masks and the split of each mask's light follow from those positions and brightnesses with the rules of the crowding figure on my HAYDNsim page: one point spread function for every star, and the mask as the pixels collecting most of the target's light.</p><p>The pixel size and the point spread function (no instrument's values), the stars' depth along the line of sight, the optics, the colours and the light curves are drawn. Each light curve is a stylised oscillation plus noise sized by the neighbours' share, in arbitrary units. No numbers appear.</p>
       </div>
@@ -164,7 +164,7 @@
       <small class="marks-credit">Logos: FCT, EuroHPC JU</small>
     </div>
     <p class="rights">The renders, animations, figures and text on this site are my own work, all rights reserved. <a href="/credits/">Credits and reuse</a></p>
-    <p class="colophon"><span>© 2026 Andreas W. Neitzel</span><span>Instituto de Astrofísica e Ciências do Espaço, Porto</span><span>Updated <time datetime="2026-11-04">November 2026</time></span><a class="top" href="#top">Back to top <svg class="i" aria-hidden="true" style="transform: rotate(-90deg)"><use href="#i-arrow"/></svg></a></p>
+    <p class="colophon"><span>© 2026 Andreas W. Neitzel</span><span>Instituto de Astrofísica e Ciências do Espaço, Porto</span><span>Updated <time datetime="2026-12-25">December 2026</time></span><a class="top" href="#top">Back to top <svg class="i" aria-hidden="true" style="transform: rotate(-90deg)"><use href="#i-arrow"/></svg></a></p>
   </div>
 </footer>
 
