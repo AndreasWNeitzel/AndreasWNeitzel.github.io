@@ -41,7 +41,6 @@ ANNOUNCED = re.compile(r"\b(will|planned|plans?|scheduled?|expected|expects|due|
 A_DATE = re.compile(r"\b(?:(?:(\d{1,2}) )?(" + "|".join(MONTHS) + r") |(early|mid) )?(20\d\d)\b")
 STAMP = re.compile(r"\b(?:As of|In) (" + "|".join(MONTHS) + r") (20\d\d)\b")
 DASHES = re.compile("[–—]")
-SKIP_DIRS = {"stellar-explorer"}  # self-contained app with its own conventions
 
 
 class Page(HTMLParser):
@@ -60,6 +59,7 @@ class Page(HTMLParser):
         self.first: set[str] = set()
         self._skip = 0
         self._film = False
+        self._opened = False
 
     def structure(self, tag, attrs):
         """What a drawing needs to show, and what the browser fetches before anybody scrolls."""
@@ -76,7 +76,9 @@ class Page(HTMLParser):
         if tag == "use" and (a.get("href") or a.get("xlink:href") or "").startswith("#"):
             self.parts.add((a.get("href") or a.get("xlink:href"))[1:])
         if tag == "video":
-            self._film = "autoplay" in a
+            # a film marked data-loop loads as it nears the screen, so only the first of a page counts
+            self._film = "autoplay" in a or ("data-loop" in a and not self._opened)
+            self._opened = True
             self.first.add(a.get("poster") or "")
         if tag == "source" and self._film:
             self.first.add(a.get("src") or "")
@@ -187,7 +189,7 @@ def main(argv: list[str]) -> int:
         findings += [f"{figure.name}: attribute given twice, {d}" for d in sorted(drawing.doubled)]
     for plain in sorted(site.glob("*.txt")):  # llms.txt says in words what the pages say
         findings += [f"{plain.name}: banned phrase {w!r}" for w in banned if w.lower() in plain.read_text(errors="replace").lower()]
-    pages = [p for p in site.rglob("*.html") if not any(part in SKIP_DIRS for part in p.relative_to(site).parts)]
+    pages = list(site.rglob("*.html"))
     for page in pages:
         rel = page.relative_to(site)
         parser = Page()
