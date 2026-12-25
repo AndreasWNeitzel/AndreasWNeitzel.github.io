@@ -91,19 +91,17 @@
     targets.forEach((el) => io.observe(el));
   }
 
-  // ---- loops play only while on screen and while the tab is visible -----------------
-  const vids = [...document.querySelectorAll("video[autoplay]")];
+  // ---- loops load as they near the screen, and play only there and while the tab is visible; under
+  // reduced motion they keep their posters ---------------------------------------------
+  const vids = reduced.matches ? [] : [...document.querySelectorAll("video[data-loop]")];
   document.querySelectorAll("video[data-start]").forEach((v) => { const seek = () => { v.currentTime = +v.dataset.start; }; v.readyState ? seek() : v.addEventListener("loadedmetadata", seek, { once: true }); });
   if (vids.length) {
-    if (reduced.matches) vids.forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
-    else {
-      const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
-        e.target._on = e.isIntersecting;
-        if (e.isIntersecting && !document.hidden) e.target.play().catch(() => {}); else e.target.pause();
-      }), { rootMargin: "120px" });
-      vids.forEach((v) => vio.observe(v));
-      document.addEventListener("visibilitychange", () => vids.forEach((v) => (document.hidden || !v._on) ? v.pause() : v.play().catch(() => {})));
-    }
+    const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
+      e.target._on = e.isIntersecting;
+      if (e.isIntersecting && !document.hidden) e.target.play().catch(() => {}); else e.target.pause();
+    }), { rootMargin: "120px" });
+    vids.forEach((v) => vio.observe(v));
+    document.addEventListener("visibilitychange", () => vids.forEach((v) => (document.hidden || !v._on) ? v.pause() : v.play().catch(() => {})));
   }
 
   // ---- pointer light on the concept plates --------------------------------------
