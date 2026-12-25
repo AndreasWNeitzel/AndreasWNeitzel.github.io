@@ -6,6 +6,7 @@
     mask-image: linear-gradient(90deg, transparent, #000 16%); container-type: inline-size; }
   .rf > img, .rf > canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; mask-image: none; aspect-ratio: auto; }
   .rf.is-running > img { visibility: hidden; }
+  @media print { .rf > img { visibility: visible !important; } .rf-cv, .rf-ov { display: none; } }
   .rf::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgb(0 0 0 / .55), transparent 22%); }
   .rf-ov { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: var(--serif); color: #f0eade; }
   .rf-lines { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }

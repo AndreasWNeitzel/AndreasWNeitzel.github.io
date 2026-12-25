@@ -990,9 +990,24 @@
   @media (prefers-reduced-motion: reduce) { .iso-svg .iso-line[data-flow], .bp-svg .flowray, .spine::after { animation: none; } }
 
   @media print {
-    .site-header, .site-footer, .no-print, .filters, .globe-wrap, .concepts, .mosaic { display: none !important; }
+    .site-header, .site-footer, .no-print, .filters, .globe-wrap, section:has(.globe-wrap), .concepts, .mosaic { display: none !important; }
     body { background: #fff; color: #000; }
     .card, .entry { break-inside: avoid; box-shadow: none; }
+    :is(h1, h2, h3) { break-after: avoid; }
+    :is(figure, .pic, .media, .photo, .plate-media) { break-inside: avoid; }
+    /* without background graphics a printer paints the shading over a picture white, so the shading goes and the words
+       that stand on a picture move under it */
+    *, ::before, ::after { text-shadow: none !important; }
+    ::before, ::after { background: none !important; }
+    .hero, .plate, .portal { block-size: auto !important; background: none; }
+    :is(.hero .photo, .plate-media, .portal .media) { position: relative !important; inset: auto !important; block-size: auto !important; aspect-ratio: 16 / 9; }
+    .hero :is(.who, .cap), .plate-text, .plate-credit, .portal .t { position: static !important; margin: 0 !important; padding-block: 8px !important; }
+    :is(.row-item, .explainer) .pic { aspect-ratio: auto; block-size: 6.4cm; }
+    .hero :is(h1, .role, .cap, a), .plate-text :is(h1, .lede, .crumbs, a), .plate-credit, .portal :is(h2, .t) { color: #000 !important; }
+    /* blocks that wait for the scroll observer are shown, or a printed page stays blank */
+    html.js :is(.k-up, .k-left, .k-scale, .k-card, .k-row, .reveal) { opacity: 1 !important; transform: none !important; }
+    html.js .k-card :is(.tri > div, .media > img) { opacity: 1 !important; }
+    html.js .intro :is(.hero .photo, .hero .who > *, .hero .cap) { opacity: 1 !important; transform: none !important; }
   }
 }
 
