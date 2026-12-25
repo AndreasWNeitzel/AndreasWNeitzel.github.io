@@ -137,7 +137,7 @@ research:
     - id: "hpc"
       kicker: "2025 to now · Deucalion and MareNostrum 5"
       title: "Supercomputers: where the networks train"
-      text: "Two FCT advanced-computing projects, with me as principal investigator. On Deucalion, 299,520 ARM core-hours (one processor core running for an hour) and 1,500 A100 GPU-hours run JANUS on the <i>Gaia</i> DR3 spectra of about 220 million stars. On MareNostrum 5, 1,002,400 core-hours and 1,000 H100 GPU-hours are for <i>Gaia</i> DR4. Before them I used 94,001 core-hours of development access on Deucalion."
+      text: "Two FCT advanced-computing projects, with me as principal investigator. On Deucalion, about 300,000 ARM core-hours (one processor core running for an hour) and 1,500 A100 GPU-hours run JANUS on the <i>Gaia</i> DR3 spectra of about 220 million stars. On MareNostrum 5, about 1,000,000 core-hours and 1,000 H100 GPU-hours are for <i>Gaia</i> DR4. Before them I used 94,001 core-hours of development access on Deucalion."
     - id: "paranal"
       kicker: "May 2024 · ESO Very Large Telescope, Paranal"
       title: "Six nights at Paranal"
