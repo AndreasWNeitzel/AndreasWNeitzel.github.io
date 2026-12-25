@@ -991,7 +991,8 @@
 
   @media print {
     .site-header, .site-footer, .no-print, .filters, .globe-wrap, section:has(.globe-wrap), .concepts, .mosaic { display: none !important; }
-    body { background: #fff; color: #000; }
+    body { display: block; min-block-size: 0; background: #fff; color: #000; }
+    main > :last-child, main > :last-child > :last-child { margin-block-end: 0 !important; padding-block-end: 0 !important; }
     .card, .entry { break-inside: avoid; box-shadow: none; }
     :is(h1, h2, h3) { break-after: avoid; }
     :is(figure, .pic, .media, .photo, .plate-media) { break-inside: avoid; }
