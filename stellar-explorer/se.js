@@ -580,11 +580,13 @@
     const { w, h } = s;
     const L = interiorLayout();
     const pulse = S.pulsate && int_.xi && !REDUCED ? AMP * Math.cos((TAU * tsec) / PERIOD) : 0;
-    if (int_.gl) {
-      const views = [{ cx: L.cx, cy: L.cy, R: L.R, scale: 1, pulse }];
-      if (int_.inset) views.push({ cx: L.ix, cy: L.iy, R: L.Ri, scale: int_.inset, pulse: 0 });
-      int_.gl.draw(views, REDUCED ? 0 : tsec);
-    } else drawFallback(c, L);
+    const views = [{ cx: L.cx, cy: L.cy, R: L.R, scale: 1, pulse }];
+    if (int_.inset) views.push({ cx: L.ix, cy: L.iy, R: L.Ri, scale: int_.inset, pulse: 0 });
+    const drawn = int_.gl && int_.gl.ready;
+    if (drawn) int_.gl.draw(views, REDUCED ? 0 : tsec);
+    // the plain star stands in until the shader is compiled, then fades out over the drawn one
+    const plain = drawn ? (REDUCED ? 0 : 1 - (performance.now() - int_.since) / 500) : 1;
+    if (plain > 0) { c.globalAlpha = plain; for (const v of views) drawPlain(c, v); c.globalAlpha = 1; }
     const p = M.p;
     const ink = "rgba(233,229,222,0.92)", faint = "rgba(233,229,222,0.45)";
     // ruler under the star, at true scale, ticks at the zone boundaries
@@ -624,16 +626,19 @@
       c.fillText(`r < ${int_.inset} R`, L.ix, L.iy + L.Ri + 10);
     }
   }
-  // without WebGL: the cut as concentric shells coloured by temperature
-  function drawFallback(c, L) {
+  // without the shader: the cut as concentric shells coloured by temperature
+  function drawPlain(c, v) {
     const p = M.p, n = p.x.length, lc = p.logT[0], ls = p.logT[n - 1];
+    const ramp = [[128, 38, 13], [189, 77, 23], [227, 135, 51], [242, 189, 107], [252, 232, 189], [255, 252, 245]];
+    c.save();
+    c.beginPath(); c.arc(v.cx, v.cy, v.R, 0, TAU); c.clip();
     for (let k = n - 1; k >= 0; k -= 2) {
-      const t = ((p.logT[k] - ls) / (lc - ls || 1)) ** 2.2;
-      const v = [[128, 38, 13], [189, 77, 23], [227, 135, 51], [242, 189, 107], [252, 232, 189], [255, 252, 245]];
-      const f = clamp(t, 0, 1) * 5, j = Math.min(4, Math.floor(f)), u = f - j;
-      c.fillStyle = `rgb(${v[j].map((q, m) => Math.round(lerp(q, v[j + 1][m], u))).join(",")})`;
-      c.beginPath(); c.arc(L.cx, L.cy, p.x[k] * L.R, 0, TAU); c.fill();
+      if (k > 1 && p.x[k - 2] > v.scale) continue; // outside this view
+      const f = clamp(((p.logT[k] - ls) / (lc - ls || 1)) ** 2.2, 0, 1) * 5, j = Math.min(4, Math.floor(f)), u = f - j;
+      c.fillStyle = `rgb(${ramp[j].map((q, m) => Math.round(lerp(q, ramp[j + 1][m], u))).join(",")})`;
+      c.beginPath(); c.arc(v.cx, v.cy, (p.x[k] / v.scale) * v.R, 0, TAU); c.fill();
     }
+    c.restore();
   }
   function updateModeCard() {
     const el = $("#int-readout");
@@ -875,8 +880,7 @@
     hr.s = surface($("#hr-canvas"));
     strip.s = surface($("#strip-canvas"));
     int_.s = surface($("#int-canvas"));
-    int_.gl = window.SEStar ? window.SEStar.create($("#int-gl")) : null;
-    if (int_.gl && !int_.gl.supported) int_.gl = null;
+    int_.gl = window.SEStar ? window.SEStar.create($("#int-gl"), () => { int_.since = performance.now(); if (M) redrawInterior(); }) : null;
     for (const q of PROF) prof.s[q.id] = surface($(`#sm-${q.id} canvas`));
     for (const id of ["prop", "echelle", "inertia", "eigen"]) osc.s[id] = surface($(`#sm-${id} canvas`));
 
