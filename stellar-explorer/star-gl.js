@@ -7,12 +7,14 @@
 // pressure scale height and the convective velocity. The photosphere takes the data file's own
 // colour for the effective temperature, darkened toward the limb with a linear law whose
 // coefficient follows Teff; granules are sized from log g. Textures of cells, granules and
-// ripples are drawn, their places and scales are the model's. Classic script; exposes SEStar.
+// ripples are drawn, their places and scales are the model's. Classic script; exposes SEStar and runs
+// itself again as the worker that draws.
 (() => {
   "use strict";
 
   const N = 512; // texels across log r/R from -3 to 0, the profiles' own range
   const LOG_MIN = -3;
+  const PLATE = [0.06, 0.055, 0.05]; // the dark ground, as --plate in se.css
 
   // Linear limb-darkening coefficient against effective temperature, a piecewise-linear
   // approximation to the V-band values of Claret (2000, A&A 363, 1081), as on the Build a star page.
@@ -334,116 +336,109 @@ void main() {
 }
 `;
 
-  function create(canvas) {
+  // what the shader needs of one model: the profile texture and a few numbers. p has x, logT, mt, eps, logP and
+  // conv_vel; xi on the same grid, or null
+  function describe(p, xi, opt) {
+    const n = p.x.length;
+    const lc = p.logT[0], ls = p.logT[n - 1];
+    const epsPeak = Math.max(...p.eps);
+    const cvPeak = Math.max(...p.conv_vel.map((v) => (isFinite(v) ? v : 0))) || 1;
+    // pressure scale height -dr / d ln P, in units of R, from neighbouring points
+    const hp = p.x.map((_, k) => {
+      const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1);
+      const dlnP = (p.logP[b] - p.logP[a]) * Math.LN10;
+      return dlnP < 0 ? (p.x[b] - p.x[a]) / -dlnP : 1;
+    });
+    let xiPeak = 0;
+    if (xi) for (const v of xi) xiPeak = Math.max(xiPeak, Math.abs(v));
+    const data = new Uint8Array(N * 2 * 4);
+    let k = 0;
+    for (let j = 0; j < N; j++) {
+      const r = 10 ** (LOG_MIN + (-LOG_MIN * j) / (N - 1));
+      while (k < n - 2 && p.x[k + 1] < r) k++;
+      const f = p.x[k + 1] > p.x[k] ? Math.min(1, Math.max(0, (r - p.x[k]) / (p.x[k + 1] - p.x[k]))) : 0;
+      const at = (arr) => arr[k] + (arr[k + 1] - arr[k]) * f;
+      const near = f < 0.5 ? k : k + 1;
+      const t = (at(p.logT) - ls) / (lc - ls || 1);
+      const conv = p.mt[near] === 1 ? 1 : 0;
+      const eps = epsPeak > 0 ? Math.sqrt(Math.max(0, at(p.eps)) / epsPeak) : 0;
+      const x = xi && xiPeak > 0 ? at(xi) / xiPeak : 0;
+      const h = Math.min(1, Math.max(0, (Math.log10(Math.max(1e-4, at(hp))) + 4) / 4));
+      const cv = Math.sqrt(Math.max(0, at(p.conv_vel)) / cvPeak);
+      const q = (v) => Math.round(255 * Math.min(1, Math.max(0, v)));
+      data.set([q(t), q(conv), q(eps), q(0.5 + 0.5 * x)], j * 4);
+      const t16 = Math.round(65535 * Math.min(1, Math.max(0, t)));
+      data[j * 4] = t16 >> 8;
+      data.set([q(h), q(cv), t16 & 255, 255], (N + j) * 4);
+    }
+    return {
+      data,
+      surf: opt.rgb.map((v) => v / 255),
+      limb: limbCoefficient(opt.teff),
+      // granules across the disc grow in number as g^1/2, about 70 on the Sun (as on the Build a star page)
+      cells: Math.max(14, Math.min(120, 70 * Math.sqrt(10 ** (opt.logg - 4.438)))),
+      xiSurf: xi && xiPeak > 0 ? xi[xi.length - 1] / xiPeak : 0,
+      ell: opt.ell || 0,
+    };
+  }
+
+  // the drawing itself, the same in the worker and in the page; onReady(true) once the shader is compiled
+  function renderer(canvas, onReady) {
     const attrs = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: true };
     const gl = canvas.getContext("webgl", attrs) || canvas.getContext("experimental-webgl", attrs);
-    if (!gl) return { supported: false };
-    let prog = null, tex = null, U = {};
-    const compile = (type, src) => {
+    if (!gl) { onReady(false); return null; }
+    const prog = gl.createProgram(), U = {};
+    for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
       const sh = gl.createShader(type);
       gl.shaderSource(sh, src);
       gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error("star shader: " + gl.getShaderInfoLog(sh));
-      return sh;
-    };
-    try {
-      prog = gl.createProgram();
-      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("star link: " + gl.getProgramInfoLog(prog));
-    } catch (e) {
-      console.error(e);
-      return { supported: false };
+      gl.attachShader(prog, sh);
     }
-    gl.useProgram(prog);
-    for (const n of ["uCentre", "uRadius", "uRight", "uUp", "uView", "uScale", "uTime", "uPulse", "uEll", "uXiSurf", "uSurf", "uLimb", "uCells", "uMinCell", "uDetail", "uSoft", "uPlate", "uProf"]) U[n] = gl.getUniformLocation(prog, n);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bindAttribLocation(prog, 0, "aPos");
+    gl.linkProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
-    gl.uniform1i(U.uProf, 0);
 
-    // camera: azimuth 45 degrees, 30 degrees above the equator; screen y up
-    const AZ = Math.PI / 4, EL = Math.PI / 6;
-    const view = [Math.cos(EL) * Math.cos(AZ), Math.cos(EL) * Math.sin(AZ), Math.sin(EL)];
-    const right = [-Math.sin(AZ), Math.cos(AZ), 0];
-    const up = [view[1] * right[2] - view[2] * right[1], view[2] * right[0] - view[0] * right[2], view[0] * right[1] - view[1] * right[0]];
-    gl.uniform3fv(U.uRight, right);
-    gl.uniform3fv(U.uUp, up);
-    gl.uniform3fv(U.uView, view);
-
-    const st = { surf: [1, 0.9, 0.8], limb: 0.6, cells: 60, xiSurf: 0, ell: 0, plate: [0.06, 0.055, 0.05] };
-
-    // the profile texture; p has x, logT, mt, eps, logP, conv_vel; xi on the same grid or null
-    function setModel(p, xi, opt) {
-      const n = p.x.length;
-      const lc = p.logT[0], ls = p.logT[n - 1];
-      const epsPeak = Math.max(...p.eps);
-      const cvPeak = Math.max(...p.conv_vel.map((v) => (isFinite(v) ? v : 0))) || 1;
-      // pressure scale height -dr / d ln P, in units of R, from neighbouring points
-      const hp = p.x.map((_, k) => {
-        const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1);
-        const dlnP = (p.logP[b] - p.logP[a]) * Math.LN10;
-        return dlnP < 0 ? (p.x[b] - p.x[a]) / -dlnP : 1;
-      });
-      let xiPeak = 0;
-      if (xi) for (const v of xi) xiPeak = Math.max(xiPeak, Math.abs(v));
-      const data = new Uint8Array(N * 2 * 4);
-      let k = 0;
-      for (let j = 0; j < N; j++) {
-        const r = 10 ** (LOG_MIN + (-LOG_MIN * j) / (N - 1));
-        while (k < n - 2 && p.x[k + 1] < r) k++;
-        const f = p.x[k + 1] > p.x[k] ? Math.min(1, Math.max(0, (r - p.x[k]) / (p.x[k + 1] - p.x[k]))) : 0;
-        const at = (arr) => arr[k] + (arr[k + 1] - arr[k]) * f;
-        const near = f < 0.5 ? k : k + 1;
-        const t = (at(p.logT) - ls) / (lc - ls || 1);
-        const conv = p.mt[near] === 1 ? 1 : 0;
-        const eps = epsPeak > 0 ? Math.sqrt(Math.max(0, at(p.eps)) / epsPeak) : 0;
-        const x = xi && xiPeak > 0 ? at(xi) / xiPeak : 0;
-        const h = Math.min(1, Math.max(0, (Math.log10(Math.max(1e-4, at(hp))) + 4) / 4));
-        const cv = Math.sqrt(Math.max(0, at(p.conv_vel)) / cvPeak);
-        const q = (v) => Math.round(255 * Math.min(1, Math.max(0, v)));
-        data.set([q(t), q(conv), q(eps), q(0.5 + 0.5 * x)], j * 4);
-        const t16 = Math.round(65535 * Math.min(1, Math.max(0, t)));
-        data[j * 4] = t16 >> 8;
-        data.set([q(h), q(cv), t16 & 255, 255], (N + j) * 4);
-      }
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
-      st.surf = opt.rgb.map((v) => v / 255);
-      st.limb = limbCoefficient(opt.teff);
-      // granules across the disc grow in number as g^1/2, about 70 on the Sun (as on the Build a star page)
-      st.cells = Math.max(14, Math.min(120, 70 * Math.sqrt(10 ** (opt.logg - 4.438))));
-      st.xiSurf = xi && xiPeak > 0 ? xi[xi.length - 1] / xiPeak : 0;
-      st.ell = opt.ell || 0;
-    }
-
-    function fit() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      return dpr;
-    }
-
-    // views: [{cx, cy, R (css pixels), scale (r/R at the edge), pulse}], t in seconds
-    function draw(views, t) {
-      const dpr = fit();
-      const H = canvas.height;
-      gl.viewport(0, 0, canvas.width, H);
-      gl.disable(gl.SCISSOR_TEST);
-      gl.clearColor(st.plate[0], st.plate[1], st.plate[2], 1);
-      gl.clear(gl.COLOR_BUFFER_BIT);
+    // Asking for the status before the compile is done stops everything that waits for the graphics card, so where the
+    // browser can say when it is done, nothing asks earlier.
+    const par = gl.getExtension("KHR_parallel_shader_compile");
+    const poll = () => {
+      if (par && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) { setTimeout(poll, 60); return; }
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error("star shader: " + gl.getProgramInfoLog(prog)); onReady(false); return; }
       gl.useProgram(prog);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
+      for (const n of ["uCentre", "uRadius", "uRight", "uUp", "uView", "uScale", "uTime", "uPulse", "uEll", "uXiSurf", "uSurf", "uLimb", "uCells", "uMinCell", "uDetail", "uSoft", "uPlate", "uProf"]) U[n] = gl.getUniformLocation(prog, n);
+      // camera: azimuth 45 degrees, 30 degrees above the equator; screen y up
+      const AZ = Math.PI / 4, EL = Math.PI / 6;
+      const view = [Math.cos(EL) * Math.cos(AZ), Math.cos(EL) * Math.sin(AZ), Math.sin(EL)];
+      const right = [-Math.sin(AZ), Math.cos(AZ), 0];
+      const up = [view[1] * right[2] - view[2] * right[1], view[2] * right[0] - view[0] * right[2], view[0] * right[1] - view[1] * right[0]];
+      gl.uniform1i(U.uProf, 0);
+      gl.uniform3fv(U.uRight, right);
+      gl.uniform3fv(U.uUp, up);
+      gl.uniform3fv(U.uView, view);
+      gl.uniform3fv(U.uPlate, PLATE);
+      onReady(true);
+    };
+    setTimeout(poll, 0);
+
+    let st = null;
+    function setModel(m) {
+      st = m;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, m.data);
+    }
+
+    // one frame: views [{cx, cy, R (css pixels), scale (r/R at the edge), pulse}], t in seconds, w and h in device pixels
+    function draw({ views, t, w, h, dpr }) {
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.clearColor(PLATE[0], PLATE[1], PLATE[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform3fv(U.uSurf, st.surf);
-      gl.uniform3fv(U.uPlate, st.plate);
       gl.uniform1f(U.uLimb, st.limb);
       gl.uniform1f(U.uEll, st.ell);
       gl.uniform1f(U.uXiSurf, st.xiSurf);
@@ -458,23 +453,74 @@ void main() {
         // fewer than about 40 granules across the disc: a giant's surface, soft-edged
         const soft = Math.min(1, Math.max(0, (40 - cells) / 26));
         gl.uniform1f(U.uSoft, soft * soft * (3 - 2 * soft));
-        gl.uniform2f(U.uCentre, v.cx * dpr, H - v.cy * dpr);
+        gl.uniform2f(U.uCentre, v.cx * dpr, h - v.cy * dpr);
         gl.uniform1f(U.uRadius, R);
         gl.uniform1f(U.uScale, v.scale);
         gl.uniform1f(U.uPulse, v.pulse || 0);
         // a drawn cell spans at least five device pixels
         gl.uniform1f(U.uMinCell, (5 / R) * v.scale);
         // the main star fills the canvas (its glow too); a detail ball only its own square
-        const ext = v.scale < 0.999 ? 1.04 * R : Math.max(canvas.width, H) * 2;
-        const x0 = Math.max(0, Math.floor(v.cx * dpr - ext)), y0 = Math.max(0, Math.floor(H - v.cy * dpr - ext));
-        gl.scissor(x0, y0, Math.min(canvas.width, Math.ceil(2 * ext)), Math.min(H, Math.ceil(2 * ext)));
+        const ext = v.scale < 0.999 ? 1.04 * R : Math.max(w, h) * 2;
+        const x0 = Math.max(0, Math.floor(v.cx * dpr - ext)), y0 = Math.max(0, Math.floor(h - v.cy * dpr - ext));
+        gl.scissor(x0, y0, Math.min(w, Math.ceil(2 * ext)), Math.min(h, Math.ceil(2 * ext)));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       gl.disable(gl.SCISSOR_TEST);
     }
+    return { setModel, draw };
+  }
 
-    function setPlate(rgb) { st.plate = rgb; }
-    return { supported: true, setModel, draw, setPlate };
+  // ---------------------------------------------------------------- in the worker
+  if (typeof document === "undefined") {
+    let star = null, frame = null;
+    const next = self.requestAnimationFrame ? (f) => self.requestAnimationFrame(f) : (f) => setTimeout(f, 0);
+    self.onmessage = ({ data }) => {
+      if (data.canvas) star = renderer(data.canvas, (ok) => self.postMessage({ ready: ok }));
+      else if (!star) return;
+      else if (data.model) star.setModel(data.model);
+      else {
+        if (!frame) next(() => { star.draw(frame); frame = null; }); // a slow card skips frames, it never queues them
+        frame = data.frame;
+      }
+    };
+    self.postMessage({ able: typeof OffscreenCanvas !== "undefined" && !!new OffscreenCanvas(1, 1).getContext("webgl") });
+    return;
+  }
+
+  // ---------------------------------------------------------------- in the page
+  // A first visit compiles the shader for 6 to 13 s. That happens in a worker, so the page can be used meanwhile; it draws
+  // its plain star until onReady(true). Where no worker can draw, the page compiles by itself.
+  const SRC = document.currentScript.src;
+  function create(canvas, onReady) {
+    let send = null, model = null;
+    const star = {
+      ready: false,
+      setModel(p, xi, opt) { model = describe(p, xi, opt); if (send) send({ model }); },
+      draw(views, t) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        send({ frame: { views, t, dpr, w: Math.max(1, Math.round(canvas.clientWidth * dpr)), h: Math.max(1, Math.round(canvas.clientHeight * dpr)) } });
+      },
+    };
+    const ready = (ok) => { star.ready = ok; onReady(ok); };
+    const connect = (f) => { send = f; if (model) send({ model }); };
+    const inPage = () => {
+      const r = renderer(canvas, ready);
+      if (r) connect((m) => (m.model ? r.setModel(m.model) : r.draw(m.frame)));
+    };
+    let w = null;
+    try { if (canvas.transferControlToOffscreen) w = new Worker(SRC); } catch (e) { /* a page opened from disk */ }
+    if (!w) { inPage(); return star; }
+    const give = () => { w.onerror = w.onmessage = null; w.terminate(); inPage(); };
+    w.onerror = give;
+    w.onmessage = ({ data }) => {
+      if ("ready" in data) { ready(data.ready); return; }
+      if (!data.able) { give(); return; }
+      w.onerror = null;
+      const off = canvas.transferControlToOffscreen();
+      w.postMessage({ canvas: off }, [off]);
+      connect((m) => w.postMessage(m));
+    };
+    return star;
   }
 
   window.SEStar = { create };
