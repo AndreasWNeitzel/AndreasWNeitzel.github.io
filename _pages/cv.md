@@ -22,7 +22,10 @@ lede: The full public record, section by section. The two-page academic CV has t
   <section class="{{ parts[2] }}" aria-labelledby="{{ key }}">
     <h2 id="{{ key }}">{{ parts[1] }}</h2>
     <ol class="entries">
-      {%- for e in items %}{% include ledger_entry.html e=e category=key %}{% endfor %}
+      {%- for e in items %}
+      {%- assign machine = nil %}{% if e.identifiers.reference contains "2026.08362.CPCA" %}{% assign machine = "marenostrum" %}{% elsif e.identifiers.reference contains "2026.08382.CPCA" %}{% assign machine = "deucalion" %}{% endif -%}
+      {%- assign size = site.data.copy.home.missions | where: "id", machine | first -%}
+      {% include ledger_entry.html e=e category=key compact=true note=size.line %}{% endfor %}
     </ol>
   </section>
     {%- endif %}

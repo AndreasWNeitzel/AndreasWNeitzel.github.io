@@ -862,10 +862,10 @@
   .skill p { font-size: 0.92rem; color: var(--ink-2); line-height: 1.45; }
 
   /* cv page */
-  .cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .cv-grid > section { display: grid; gap: 10px; }
-  .cv-grid .full { grid-column: 1 / -1; }
-  @media (max-width: 900px) { .cv-grid { grid-template-columns: 1fr; } }
+  .cv-grid { columns: 2; column-gap: 16px; }
+  .cv-grid > section { display: grid; gap: 10px; margin-block-end: 16px; break-inside: avoid; }
+  .cv-grid .full { column-span: all; }
+  @media (max-width: 900px) { .cv-grid { columns: auto; } }
   .cv-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; }
   @media (max-width: 700px) { .cv-hero { grid-template-columns: 1fr; } }
 
@@ -995,6 +995,7 @@
     .card, .entry { break-inside: avoid; box-shadow: none; }
     :is(h1, h2, h3) { break-after: avoid; }
     :is(figure, .pic, .media, .photo, .plate-media) { break-inside: avoid; }
+    .cv-grid { columns: auto; } .cv-grid > section { display: block; break-inside: auto; }
     /* without background graphics a printer paints the shading over a picture white, so the shading goes and the words
        that stand on a picture move under it */
     *, ::before, ::after { text-shadow: none !important; }
